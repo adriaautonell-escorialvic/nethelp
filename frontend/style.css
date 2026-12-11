@@ -1,0 +1,341 @@
+/* Tipografies (fitxers locals a la carpeta fonts/) */
+@font-face {
+  font-family: "Newsreader";
+  src: url("fonts/newsreader.woff2") format("woff2");
+  font-weight: 200 800;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("fonts/ibm-plex-sans-400.woff2") format("woff2");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  src: url("fonts/ibm-plex-sans-600.woff2") format("woff2");
+  font-weight: 600;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("fonts/ibm-plex-mono-400.woff2") format("woff2");
+  font-weight: 400;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  /* Colors */
+  --color-background: #f6f1e7;      /* paper */
+  --color-surface: #ede6d8;         /* paper més fosc */
+  --color-text: #1f1d1a;            /* tinta */
+  --color-text-secondary: #46423c;
+  --color-text-muted: #67615a;
+  --color-border: #d6ccb9;          /* línies */
+  --color-primary: #b0390f;         /* accent */
+  --color-primary-dark: #8a2c0b;
+  --color-success: #3f6b3a;
+  --color-warning: #8a6100;
+
+  /* Tipografies */
+  --font-primary: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-titles: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Mesures */
+  --radius-card: 4px;
+  --width-content: 48rem;
+  --spacing-section: 1.5rem;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-primary);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-primary);
+  color: var(--color-background);
+}
+
+/* Botons: tinta sòlida; el secundari només amb vora */
+button {
+  background: var(--color-text);
+  color: var(--color-background);
+  border: 1px solid var(--color-text);
+  border-radius: var(--radius-card);
+  padding: 0.625rem 1.25rem;
+  font-family: var(--font-primary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+#canviar {
+  background: transparent;
+  color: var(--color-text);
+}
+
+#canviar:hover {
+  color: var(--color-primary-dark);
+  border-color: var(--color-primary-dark);
+}
+
+/* Capçalera */
+header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.75rem var(--spacing-section);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.logo {
+  width: 28px;
+}
+
+header h1 {
+  margin: 0;
+  font-family: var(--font-titles);
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+#titol {
+  flex: 1;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* Missatges */
+#missatges {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--spacing-section);
+}
+
+.missatge {
+  max-width: var(--width-content);
+  margin: 0 auto 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-card);
+}
+
+.bot {
+  border: 1px solid var(--color-border);
+}
+
+.usuari {
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  white-space: pre-wrap;
+}
+
+.error {
+  border-color: var(--color-primary);
+  border-left: 3px solid var(--color-primary);
+  color: var(--color-primary-dark);
+}
+
+.missatge h1,
+.missatge h2,
+.missatge h3 {
+  font-family: var(--font-titles);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.missatge p:first-child {
+  margin-top: 0;
+}
+
+.missatge p:last-child {
+  margin-bottom: 0;
+}
+
+/* Codi i ordres de terminal */
+.missatge code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--color-surface);
+  padding: 0.1em 0.35em;
+  border-radius: var(--radius-card);
+}
+
+.missatge pre {
+  background: var(--color-surface);
+  border-left: 3px solid var(--color-primary);
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+}
+
+.missatge pre code {
+  padding: 0;
+  background: none;
+}
+
+/* Taules dels informes */
+.missatge table {
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.missatge th,
+.missatge td {
+  border-bottom: 1px solid var(--color-border);
+  padding: 0.4rem 0.75rem;
+  text-align: left;
+}
+
+.missatge th {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* Diagrames de xarxa (mermaid) */
+.missatge pre:has(svg) {
+  background: transparent;
+  border: 1px dashed var(--color-border);
+  text-align: center;
+}
+
+/* Targetes de les tres opcions */
+.opcions {
+  max-width: var(--width-content);
+  margin: 0 auto 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+}
+
+.opcio {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  text-align: left;
+  background: transparent;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  font-weight: 400;
+}
+
+.opcio:hover {
+  background: var(--color-surface);
+  border-color: var(--color-primary);
+}
+
+.opcio img {
+  width: 36px;
+}
+
+.opcio small {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.opcio strong {
+  font-family: var(--font-titles);
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.opcio span {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+/* Camp d'escriptura */
+form {
+  display: flex;
+  gap: 0.75rem;
+  max-width: var(--width-content);
+  width: 100%;
+  margin: 0 auto;
+  padding: 1rem var(--spacing-section) 0;
+  border-top: 1px solid var(--color-border);
+}
+
+textarea {
+  flex: 1;
+  background: var(--color-background);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 0.625rem;
+  font: inherit;
+  resize: none;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+/* Estat de la connexió amb Ollama */
+#estat {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+#estat.ok {
+  color: var(--color-success);
+}
+
+#estat.avis {
+  color: var(--color-warning);
+}
+
+/* Mòbil */
+@media (max-width: 600px) {
+  :root {
+    --spacing-section: 1rem;
+  }
+
+  header h1 {
+    flex: 1;
+  }
+
+  #titol {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .missatge {
+    padding: 0.75rem 1rem;
+  }
+}

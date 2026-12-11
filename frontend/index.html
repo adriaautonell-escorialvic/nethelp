@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NETHELP</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="lib/marked.min.js" defer></script>
+  <script src="lib/purify.min.js" defer></script>
+  <script src="lib/mermaid.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+
+  <header>
+    <img src="fotos/logo.svg" alt="" class="logo">
+    <h1>NETHELP</h1>
+    <span id="titol">Cap opció seleccionada</span>
+    <button id="canviar" hidden>Canviar d'opció</button>
+  </header>
+
+  <main id="missatges"></main>
+
+  <form id="formulari">
+    <textarea id="entrada" rows="2" maxlength="2000" placeholder="Escriu aquí el teu missatge..."></textarea>
+    <button id="enviar">Enviar</button>
+  </form>
+  <p id="estat">Comprovant la connexió amb Google Gemini...</p>
+
+  <template id="plantilla-opcions">
+    <div class="opcions">
+      <button class="opcio" data-opcio="1">
+        <img src="fotos/opcio1.svg" alt="">
+        <small>Opció 1</small>
+        <strong>Diagnòstic entre dos punts</strong>
+        <span>Analitza la connectivitat entre un origen i un destí. Detecta problemes de DNS, rutes, ports, latència i possibles punts de fallada.</span>
+      </button>
+      <button class="opcio" data-opcio="2">
+        <img src="fotos/opcio2.svg" alt="">
+        <small>Opció 2</small>
+        <strong>Diagnòstic d'una infraestructura</strong>
+        <span>Analitza una infraestructura de xarxa completa: routers, switches, servidors, VLAN, DHCP, DNS i comunicació entre equips.</span>
+      </button>
+      <button class="opcio" data-opcio="3">
+        <img src="fotos/opcio3.svg" alt="">
+        <small>Opció 3</small>
+        <strong>Assessorament de disseny de xarxes</strong>
+        <span>Dissenya una xarxa adaptada a l'organització: arquitectura, segmentació, VLAN, Wi-Fi, VPN i requisits tècnics.</span>
+      </button>
+    </div>
+  </template>
+
+</body>
+</html>
